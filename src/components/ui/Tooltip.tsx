@@ -1,4 +1,5 @@
 import React, { useState, useRef, useEffect, useId, useCallback } from 'react';
+import './Tooltip.css';
 
 export type TooltipPosition = 'top' | 'bottom' | 'left' | 'right';
 

@@ -1,0 +1,107 @@
+/* Tooltip CSS Variables */
+:root {
+  --tooltip-bg: #1a1a2e;
+  --tooltip-text: #ffffff;
+  --tooltip-radius: 6px;
+  --tooltip-arrow-size: 6px;
+  --tooltip-offset: 10px;
+  --tooltip-fade-duration: 150ms;
+}
+
+/* Block: tooltip wrapper */
+.tooltip {
+  position: relative;
+  display: inline-block;
+}
+
+/* Element: tooltip content bubble */
+.tooltip__content {
+  position: absolute;
+  z-index: 1000;
+  padding: 8px 12px;
+  background-color: var(--tooltip-bg);
+  color: var(--tooltip-text);
+  border-radius: var(--tooltip-radius);
+  font-size: 0.875rem;
+  line-height: 1.4;
+  white-space: nowrap;
+  pointer-events: none;
+  animation: tooltip-fade-in var(--tooltip-fade-duration) ease-in forwards;
+}
+
+/* Fade-in animation */
+@keyframes tooltip-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Arrow base (shared across all positions) */
+.tooltip__content::after {
+  content: '';
+  position: absolute;
+  border: var(--tooltip-arrow-size) solid transparent;
+}
+
+/* Modifier: top position */
+.tooltip__content--top {
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  margin-bottom: var(--tooltip-offset);
+}
+
+.tooltip__content--top::after {
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  border-top-color: var(--tooltip-bg);
+}
+
+/* Modifier: bottom position */
+.tooltip__content--bottom {
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  margin-top: var(--tooltip-offset);
+}
+
+.tooltip__content--bottom::after {
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  border-bottom-color: var(--tooltip-bg);
+}
+
+/* Modifier: left position */
+.tooltip__content--left {
+  right: 100%;
+  top: 50%;
+  transform: translateY(-50%);
+  margin-right: var(--tooltip-offset);
+}
+
+.tooltip__content--left::after {
+  left: 100%;
+  top: 50%;
+  transform: translateY(-50%);
+  border-left-color: var(--tooltip-bg);
+}
+
+/* Modifier: right position */
+.tooltip__content--right {
+  left: 100%;
+  top: 50%;
+  transform: translateY(-50%);
+  margin-left: var(--tooltip-offset);
+}
+
+.tooltip__content--right::after {
+  right: 100%;
+  top: 50%;
+  transform: translateY(-50%);
+  border-right-color: var(--tooltip-bg);
+}
